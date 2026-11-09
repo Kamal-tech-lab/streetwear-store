@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#">Home</a>
+        <a href="#">Catalog</a>
+        <a href="#">Contact</a>
+        <a href="#" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+    <section class="hero">
+        <p class="tag">NEW COLLCTTON | PREMIUM STREETWEAR</p>
+        <div class="rack">
+        </div>
+        <p class="desc">Crafted in heavymeight fleece. Cut oversized. Made to last</p>
+        <a href="#" class="shop-bth">Shop the Collection</a>
+    </section>
+    <div class="panel" id="panel">
+        <button class="close" id="close">Close x</button>
+        <h2 id="p-name"></h2>
+        <p id="p-price"></p>
+        <p class="label">SIZE</p>
+        <div class="sizes" id="sizes">  </div>
+        <button class="add-btn" id="add">Add to cart</button>
+        <a href="#" class="view-cart" id="view-cart">View cart →</a>
+    </div>
+    <div class="panel" id="cart-panel">
+        <button class="close" id="cart-close">Close x</button>
+        <h2>Your cart</h2>
+        <div id="cart-items">
+            
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
