@@ -14,24 +14,7 @@ body {
     gap: 30px ;
     padding: 25px 0;
 }
-@media (max-width: 600px) {
-    .rack {
-        gap: 20px;
-    }
 
-    .rack .item::before {
-        left: -10px;
-        right: -10px;
-    }
-
-    .rack .item img {
-        height: 240px;
-    }
-
-    .panel {
-        width: 100%;
-    }
-}
 .navbar a {
     text-decoration: none;
     color: #222;
@@ -61,6 +44,7 @@ body {
 
     margin-bottom: 40px;
     scrollbar-width: none;
+    padding-right: 35vw;
 }
 
 .rack .item {
@@ -95,10 +79,21 @@ body {
     display: block;
     height: 350px;
     width: auto;
-    transform: rotate(var(--tilt, Odeg));
+    transform: rotate(var(--tilt, 0deg));
     transform-origin: top center;
-    transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5,1);
+    transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5,1), opacity 0.4s, scale 0.5s ease;
 
+}
+.rack.focus .item.selected{
+    scale: 1.2;
+}
+.rack.focus .item:not(.selected) img{
+    pointer-events: none;
+}
+
+.rack.focus .item:not(.selected) img,
+.rack.focus .item:not(.selected) .price {
+    opacity: 0;
 }
 .rack .item:hover img {
     scale: 1.03;
@@ -115,6 +110,20 @@ body {
     padding: 2px 6px;
     background: #fff;
     border: 1px solid #ddd;
+}
+.rack .item .price {
+    transition: opacity 0.4s;
+}
+.rack .item .name {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.rack .item:hover .name {
+    opacity: 1;
 }
 
 .desc {
@@ -184,13 +193,30 @@ body {
     background: #222;
     color: #fff;
 }
+.actions {
+    display: flex;
+    gap: 10px;
+}
 
+.actions button {
+    flex: 1;
+}
 .add-btn {
-    width: 100%;
+    
     padding: 14px;
     background: #222;
     color: #fff;
     border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+.buy-btn {
+    padding: 14px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: #222;
+    border: 1px solid #222;
     border-radius: 25px;
     cursor: pointer;
 }
@@ -200,6 +226,7 @@ body {
     font-size: 13px;
     color: #222;
 }
+.act
 
 .view-cart.show {
     display: inline-block;
@@ -223,4 +250,143 @@ body {
     border: none;
     cursor: pointer;
     font-size: 14px;
+}
+
+#order-form label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 18px 0 8px;
+    text-align: right;
+}
+
+#order-form input {
+    letter-spacing: 0;
+    font-size: 13px;
+    text-transform: none;
+}
+
+#order-form input,
+#order-form select,
+#order-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+}
+
+.order-summary {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.order-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+/* تحسينات عامة */
+.panel { overflow-y: auto; box-shadow: -4px 0 20px rgba(0,0,0,.08); }
+.sizes button.active { border-color: #222; }
+.add-btn, .buy-btn, .order-btn { transition: .3s; }
+.add-btn:hover, .order-btn:hover { opacity: .85; }
+.buy-btn:hover { background: #222; color: #fff; }
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    font-weight: bold;
+}
+
+/* تابلت */
+@media (max-width: 900px) {
+    .rack { gap: 25px; }
+    .rack .item img { height: 300px; }
+}
+
+/* موبايل: الـ panel تحت الصورة */
+@media (max-width: 600px) {
+    .navbar { gap: 18px; padding: 18px 0; }
+    .hero { padding: 20px 12px; }
+    .tag { margin-bottom: 25px; letter-spacing: 2px; }
+
+    .rack { gap: 20px; padding-right: 20vw; }
+    .rack .item::before { left: -10px; right: -10px; }
+    .rack .item img { height: 240px; }
+
+    .panel {
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        max-height: 55vh;
+        padding: 20px;
+        border-radius: 20px 20px 0 0;
+        transform: translateY(100%);
+        box-shadow: 0 -4px 20px rgba(0,0,0,.12);
+    }
+    .panel.open { transform: translateY(0); }
+
+    #order-panel.open, #cart-panel.open { max-height: 85vh; }
+
+    .close { margin-bottom: 15px; }
+    .actions button { padding: 14px 8px; }
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+body { transition: background-color .3s, color .3s; }
+
+body.dark { background-color: #121212; color: #eee; }
+body.dark .navbar a,
+body.dark .view-cart { color: #eee; }
+body.dark .tag { color: #aaa; }
+body.dark .rack .item::before { background: #555; }
+body.dark .rack .item .price {
+    background: #222; border-color: #444; color: #eee;
+}
+body.dark .shop-bth {
+    background: #222; border-color: #444; color: #eee;
+}
+body.dark .shop-bth:hover { background: #eee; color: #222; }
+
+body.dark .panel { background: #1e1e1e; color: #eee; }
+body.dark .close,
+body.dark .remove { color: #eee; }
+body.dark .cart-row { border-color: #333; }
+
+body.dark .sizes button {
+    background: #1e1e1e; border-color: #555; color: #eee;
+}
+body.dark .sizes button.active {
+    background: #fff; color: #222; border-color: #fff;
+}
+
+body.dark .add-btn,
+body.dark .order-btn { background: #fff; color: #222; }
+body.dark .buy-btn {
+    background: transparent; color: #fff; border-color: #fff;
+}
+body.dark .buy-btn:hover { background: #fff; color: #222; }
+
+body.dark #order-form input,
+body.dark #order-form select,
+body.dark #order-form textarea {
+    background: #2a2a2a; color: #eee; border-color: #444;
 }

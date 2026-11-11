@@ -12,6 +12,7 @@
         <a href="#">Catalog</a>
         <a href="#">Contact</a>
         <a href="#" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        <button id="theme-toggle" aria-label="تغيير الوضع">🌙</button>
     </nav>
     <section class="hero">
         <p class="tag">NEW COLLCTTON | PREMIUM STREETWEAR</p>
@@ -26,7 +27,10 @@
         <p id="p-price"></p>
         <p class="label">SIZE</p>
         <div class="sizes" id="sizes">  </div>
-        <button class="add-btn" id="add">Add to cart</button>
+       <div class="actions">
+         <button class="add-btn" id="add">Add to cart</button>
+        <button class="buy-btn" id="buy">Buy now </button>
+       </div>
         <a href="#" class="view-cart" id="view-cart">View cart →</a>
     </div>
     <div class="panel" id="cart-panel">
@@ -36,6 +40,38 @@
             
         </div>
     </div>
+    <div class="panel" id="order-panel" dir="rtl">
+    <button class="close" id="order-close">إغلاق ✕</button>
+    <h2>إتمام الطلب</h2>
+    <p class="order-summary" id="order-summary"></p>
+
+    <form id="order-form">
+        <label for="o-name">الاسم بالكامل</label>
+        <input id="o-name" type="text" placeholder="اكتب اسمك الثنائي" required>
+
+        <label for="o-phone">رقم الهاتف</label>
+        <input id="o-phone" type="tel" placeholder="01xxxxxxxxx" required>
+
+        <label for="o-gov">المحافظة</label>
+        <select id="o-gov" required>
+            <option value="">اختر المحافظة</option>
+        </select>
+
+        <label for="o-city">المدينة</label>
+        <input id="o-city" type="text" placeholder="اكتب المدينة" required>
+
+        <label for="o-address">العنوان بالتفصيل</label>
+        <textarea id="o-address" rows="3" placeholder="الشارع - رقم المبنى - الدور" required></textarea>
+
+        <label for="o-phone2">رقم هاتف بديل (اختياري)</label>
+        <input id="o-phone2" type="tel">
+
+        <label for="o-notes">ملاحظات (اختياري)</label>
+        <textarea id="o-notes" rows="3"></textarea>
+
+        <button type="submit" class="order-btn">إتمام الطلب</button>
+    </form>
+</div>
     <script src="js/main.js"></script>
 </body>
 </html>
