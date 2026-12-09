@@ -1,17 +1,11 @@
+// products: مصفوفة المنتجات، كل منتج فيه id واسم وسعر
 const products = [
-  {
-    id: 1,
-    name: "Sweater",
-    price: 279,
-    img: "images/sweater-beige.jpeg",
-  },
-  { id: 2, name: "Jeans", price: 229, img: "images/jeans-light.jpeg" },
-  { id: 3, name: "Jacket", price: 399, img: "images/jacket-black.jpeg" },
-  { id: 4, name: "Shirt", price: 299, img: "images/shirt-dark.jpeg" },
-  { id: 5, name: "Hoodie", price: 349, img: "images/hoodie-gray.jpeg" },
-  { id: 6, name: "Pants", price: 249, img: "images/pants-black.jpeg" },
+  { id: 1, name: "Stars Blak", price: 800, img: "images/statsBlak.png" },
+  { id: 2, name: "Crewneck", price: 650, img: "images/crewneck.png" },
+  { id: 3, name: "Stars Grey", price: 800, img: "images/stars.Grey.png" },
+  { id: 4, name: "Sten", price: 750, img: "images/sten.png" },
 ];
-const ORDER_PHONE = "201555344492";
+const ORDER_PHONE = "201225379208";
 const orderForm = document.querySelector("#order-form");
 const govSelect = document.querySelector("#o-gov");
 
@@ -64,16 +58,16 @@ const buyBtn = document.querySelector("#buy");
 const orderPanel = document.querySelector("#order-panel");
 const orderClose = document.querySelector("#order-close");
 const orderSummary = document.querySelector("#order-summary");
-
+// current: القطعة المفتوحة دلوقتي
 let current = null;
-
+//| selectedSize: المقاس المختار |
 let selectedSize = null;
-
+// swingTimer و lastScroll: بيساعدوا في تأثير ميل القطع وقت سحب الصف
 let swingTimer = 0;
-
 let lastScroll;
+//cart: مصفوفة السلة
 let cart = [];
-
+// renderProducts: بترسم كروت المنتجات جوه الـ rack من المصفوفة
 function renderProducts() {
   rack.innerHTML = products
     .map(
@@ -87,7 +81,7 @@ function renderProducts() {
     )
     .join("");
 }
-
+// renderSizes: بترسم أزرار المقاسات
 function renderSizes() {
   sizesBox.innerHTML = ["M", "L", "XL", "XXL"]
     .map(
@@ -96,7 +90,7 @@ function renderSizes() {
     )
     .join("");
 }
-
+// openPanel: بتفتح لوحة المنتج وتكتب فيها الاسم والسعر وتصفّر المقاس
 function openPanel(product) {
   current = product;
   selectedSize = null;
@@ -106,22 +100,25 @@ function openPanel(product) {
   priceEl.textContent = `${formatPrice(product.price)}`;
   panel.classList.add("open");
 }
+// resetSizes: بتشيل التفعيل من كل أزرار المقاسات
 function resetSizes() {
   sizesBox.querySelectorAll("button").forEach((b) => {
     b.classList.remove("active");
   });
 }
-
+// closepanel: بتقفل لوحة المنتج وترجّع القطع المخفية
 function closepanel() {
   panel.classList.remove("open");
   clearFocus();
 }
+// selectSize: بتفعّل المقاس اللي العميل داس عليه وتشيله من الباقي
 function selectSize(btn) {
   selectedSize = btn.dataset.size;
   sizesBox.querySelectorAll("button").forEach((d) => {
     d.classList.toggle("active", d === btn);
   });
 }
+// swingRack: بتميّل القطع حسب سرعة سحب الصف وترجّعها لما يقف
 function swingRack() {
   const delta = rack.scrollLeft - lastScroll;
   lastScroll = rack.scrollLeft;
@@ -134,7 +131,7 @@ function swingRack() {
     rack.style.setProperty("--tilt", "0deg");
   }, 100);
 }
-
+// addToCart: بتضيف القطعة والمقاس للسلة (لازم مقاس) وتحفظها
 function addToCart() {
   if (!selectedSize) {
     alert("Choose A Size First");
@@ -150,39 +147,41 @@ function addToCart() {
   updateCartCount();
   showAdded();
 }
+// showAdded: بتحوّل الزرار لـ "Added to cart" وتظهر لينك View cart
+
 function showAdded() {
   addBtn.textContent = "Added to cart";
   viewCart.classList.add("show");
 }
-
+// resetAddBtn: بترجّع الزرار واللينك لشكلهم الأصلي
 function resetAddBtn() {
   addBtn.textContent = "Add to cart";
   viewCart.classList.remove("show");
 }
-
+// updateCartCount: بتكتب عدد القطع في عدّاد النافبار
 function updateCartCount() {
   cartCount.textContent = cart.length;
 }
-
+// / saveCart: بتحفظ السلة في localStorage كنص JSON
 function saveCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
-
+// loadCart: بتقرا السلة من localStorage وقت فتح الصفحة
 function loadCart() {
   const saved = localStorage.getItem("cart");
   cart = saved ? JSON.parse(saved) : [];
 }
-
+// openCart: بتقفل لوحة المنتج وترسم السلة وتفتح لوحتها
 function openCart() {
   closepanel();
   renderCart();
   cartPanel.classList.add("open");
 }
-
+// closeCart: بتقفل لوحة السلة
 function closeCart() {
   cartPanel.classList.remove("open");
 }
-
+// renderCart: بترسم سطور السلة (الاسم والمقاس والسعر وزرار الحذف) والإجمالي
 function renderCart() {
   if (cart.length === 0) {
     cartItems.innerHTML = "<p>Cart is empti</p>";
@@ -201,21 +200,24 @@ function renderCart() {
     .join("");
   cartItems.innerHTML =
     rows +
-    `<div class="cart-total"></span>Total</span><span>${formatPrice(getTotal())}</span>`;
+    `<div class="cart-total"></span>Total</span><span>${formatPrice(getTotal())}</span></div>`;
 }
-
+// formatPrice: بتكتب السعر بالشكل اللي بيظهر للعميل (EGP والرقم)
 function formatPrice(n) {
-  return `$${n}`;
+  return `EGP ${n}`;
 }
+// getTotal: بتجمع أسعار كل القطع في السلة
 function getTotal() {
   return cart.reduce((sum, item) => sum + item.price, 0);
 }
+// removFromCart: بتحذف قطعة بترتيبها وتحدّث الحفظ والعدّاد والعرض
 function removFromCart(index) {
   cart.splice(index, 1);
   saveCart();
   updateCartCount();
   renderCart();
 }
+// focusItem: بتخفي القطع التانية وبتحرّك المختارة لنص الصف
 function focusItem(item) {
   rack.classList.add("focus");
   rack.querySelectorAll(".item").forEach((el) => {
@@ -227,14 +229,14 @@ function focusItem(item) {
     block: "nearest",
   });
 }
-
+// clearFocus: بترجّع كل القطع لشكلها الطبيعي
 function clearFocus() {
   rack.classList.remove("focus");
   rack.querySelectorAll(".item").forEach((el) => {
     el.classList.remove("selected");
   });
 }
-
+// openOrder: بتتأكد من المقاس وتكتب ملخص الطلب وتفتح
 function openOrder() {
   if (!selectedSize) {
     alert("Choose a size first");
@@ -244,17 +246,17 @@ function openOrder() {
   closepanel();
   orderPanel.classList.add("open");
 }
-
+// closeOrder: بتقفل لوحة الطلب
 function closeOrder() {
   orderPanel.classList.remove("open");
 }
-
+// renderGovernorates: بتملا قايمة المحافظات في الفورم
 function renderGovernorates() {
   govSelect.innerHTML =
     `<option value="">اختر المحافظة</option>` +
     governorates.map((g) => `<option value="${g}">${g}</option>`).join("");
 }
-
+// sendOrder: بتقرا بيانات الفورم وتفتح واتساب برسالة طلب جاهزة
 function sendOrder(e) {
   e.preventDefault();
 
@@ -284,12 +286,12 @@ function sendOrder(e) {
 }
 
 const themeBtn = document.querySelector("#theme-toggle");
-
+// applyTheme: بتفعّل الوضع الفاتح أو الغامق وتغيّر أيقونة الزرار
 function applyTheme(theme) {
   document.body.classList.toggle("dark", theme === "dark");
   themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
 }
-
+// loadTheme: بتختار الوضع المحفوظ، أو وضع جهاز العميل لو مفيش
 function loadTheme() {
   const saved = localStorage.getItem("theme");
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
