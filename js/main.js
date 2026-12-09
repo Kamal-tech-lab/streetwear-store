@@ -1,7 +1,7 @@
 // products: مصفوفة المنتجات، كل منتج فيه id واسم وسعر
 const products = [
   { id: 1, name: "Stars Blak", price: 800, img: "images/statsBlak.png" },
-  { id: 2, name: "Crewneck", price: 650, img: "images/crewneck.png" },
+  { id: 2, name: "Crewneck", price: 650, img: "images/Crewneck.png" },
   { id: 3, name: "Stars Grey", price: 800, img: "images/stars.Grey.png" },
   { id: 4, name: "Sten", price: 750, img: "images/sten.png" },
 ];
