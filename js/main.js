@@ -1,9 +1,33 @@
 // products: مصفوفة المنتجات، كل منتج فيه id واسم وسعر
 const products = [
-  { id: 1, name: "Stars Blak", price: 800, img: "images/statsBlak.png" },
-  { id: 2, name: "Crewneck", price: 650, img: "images/Crewneck.png" },
-  { id: 3, name: "Stars Grey", price: 800, img: "images/stars.Grey.png" },
-  { id: 4, name: "Sten", price: 750, img: "images/sten.png" },
+  {
+    id: 1,
+    name: "Stars Blak",
+    price: 800,
+    img: "images/statsBlak.png",
+    sizes: ["L", "XL"],
+  },
+  {
+    id: 2,
+    name: "Crewneck",
+    price: 650,
+    img: "images/Crewneck.png",
+    sizes: ["M", "L", "XL", "XXL"],
+  },
+  {
+    id: 3,
+    name: "Stars Grey",
+    price: 800,
+    img: "images/stars.Grey.png",
+    sizes: ["L", "XL"],
+  },
+  {
+    id: 4,
+    name: "Sten",
+    price: 750,
+    img: "images/sten.png",
+    sizes: ["L", "XL"],
+  },
 ];
 const ORDER_PHONE = "201225379208";
 const orderForm = document.querySelector("#order-form");
@@ -58,6 +82,13 @@ const buyBtn = document.querySelector("#buy");
 const orderPanel = document.querySelector("#order-panel");
 const orderClose = document.querySelector("#order-close");
 const orderSummary = document.querySelector("#order-summary");
+
+const qtyValue = document.querySelector("#qty-value");
+const qtyMinus = document.querySelector("#qty-minus");
+const qtyPlus = document.querySelector("#qty-plus");
+// allSizes: كل المقاسات اللي بتظهر لأي منتج
+const allSizes = ["M", "L", "XL", "XXL"];
+
 // current: القطعة المفتوحة دلوقتي
 let current = null;
 //| selectedSize: المقاس المختار |
@@ -67,13 +98,17 @@ let swingTimer = 0;
 let lastScroll;
 //cart: مصفوفة السلة
 let cart = [];
+let quantity = 1; // الكمية المختارة للقطعة المفتوحة
 // renderProducts: بترسم كروت المنتجات جوه الـ rack من المصفوفة
 function renderProducts() {
   rack.innerHTML = products
     .map(
       (p, i) => `
     <div class="item" data-id="${p.id}" style="--i:${i}">
-    <img src="${p.img}" alt="${p.name}">
+    <img src="${p.img}" alt="${p.name}"
+     loading="${i < 2 ? "eager" : "lazy"}"
+     fetchpriority="${i === 0 ? "high" : "auto"}"
+     decoding="async">
     <span class="name">${p.name}</span>
     <span class="price">${formatPrice(p.price)}</span>
     </div>
@@ -81,20 +116,28 @@ function renderProducts() {
     )
     .join("");
 }
-// renderSizes: بترسم أزرار المقاسات
-function renderSizes() {
-  sizesBox.innerHTML = ["M", "L", "XL", "XXL"]
-    .map(
-      (s) => `
-    <button data-size="${s}">${s}</button>`,
-    )
+// isSizeAvailable: بترجّع true لو المقاس موجود في قايمة مقاسات المنتج، و false لو ناقص
+function isSizeAvailable(product, size) {
+  return product.sizes.includes(size);
+}
+
+// renderSizes: بترسم أزرار كل المقاسات للمنتج المفتوح،
+// والمقاس الناقص بيتعلّم بكلاس sold-out ويتعطّل (disabled)
+function renderSizes(product) {
+  sizesBox.innerHTML = allSizes
+    .map((s) => {
+      if (isSizeAvailable(product, s)) {
+        return `<button data-size="${s}">${s}</button>`;
+      }
+      return `<button data-size="${s}" class="sold-out" disabled>${s}</button>`;
+    })
     .join("");
 }
 // openPanel: بتفتح لوحة المنتج وتكتب فيها الاسم والسعر وتصفّر المقاس
 function openPanel(product) {
   current = product;
   selectedSize = null;
-  resetSizes();
+  renderSizes(product);
   resetAddBtn();
   nameEl.textContent = product.name;
   priceEl.textContent = `${formatPrice(product.price)}`;
@@ -242,7 +285,7 @@ function openOrder() {
     alert("Choose a size first");
     return;
   }
-  orderSummary.textContent = `${current.name} (${selectedSize}) - ${formatPrice(current.price)}`;
+  orderSummary.textContent = `${current.name} (${selectedSize}) × ${quantity} - ${formatPrice(getOrderTotal())}`;
   closepanel();
   orderPanel.classList.add("open");
 }
@@ -271,7 +314,9 @@ function sendOrder(e) {
   const message = `طلب جديد
 المنتج: ${current.name}
 المقاس: ${selectedSize}
-السعر: ${formatPrice(current.price)}
+الكمية: ${quantity}
+سعر القطعة: ${formatPrice(current.price)}
+الإجمالي: ${formatPrice(getOrderTotal())}
 
 الاسم: ${name}
 الهاتف: ${phone}
@@ -298,6 +343,29 @@ function loadTheme() {
   applyTheme(saved || (systemDark ? "dark" : "light"));
 }
 
+// showQty: بتكتب الكمية الحالية جوه الشريط
+function showQty() {
+  qtyValue.textContent = quantity;
+}
+
+// changeQty: بتزوّد أو تنقّص الكمية (delta = 1 أو -1)،
+// ومبتنزلش عن 1 ولا بتزيد عن 10
+function changeQty(delta) {
+  quantity = Math.min(10, Math.max(1, quantity + delta));
+  showQty();
+}
+
+// resetQty: بترجّع الكمية لـ 1 كل ما تفتح قطعة جديدة
+function resetQty() {
+  quantity = 1;
+  showQty();
+}
+
+// getOrderTotal: بتحسب إجمالي الشراء المباشر (سعر القطعة × الكمية المختارة)
+function getOrderTotal() {
+  return current.price * quantity;
+}
+
 rack.addEventListener("click", (a) => {
   const item = a.target.closest(".item");
   if (!item) return;
@@ -308,7 +376,8 @@ rack.addEventListener("click", (a) => {
 
 sizesBox.addEventListener("click", (e) => {
   const btn = e.target.closest("button");
-  if (btn) selectSize(btn);
+  // لو الزرار متعطل (مقاس ناقص) منعمل حاجة
+  if (btn && !btn.disabled) selectSize(btn);
 });
 
 closeBtn.addEventListener("click", closepanel);
@@ -339,9 +408,12 @@ themeBtn.addEventListener("click", () => {
   applyTheme(next);
 });
 
+qtyMinus.addEventListener("click", () => changeQty(-1));
+qtyPlus.addEventListener("click", () => changeQty(1));
+
 loadTheme();
 loadCart();
 updateCartCount();
 renderProducts();
-renderSizes();
+
 renderGovernorates();

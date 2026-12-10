@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fashion Store</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preload" as="image" href="images/statsBlak.png">
+<link rel="preload" as="image" href="images/crewneck.png">
 </head>
 <body>
     <nav class="navbar">
@@ -27,6 +29,12 @@
         <p id="p-price"></p>
         <p class="label">SIZE</p>
         <div class="sizes" id="sizes">  </div>
+        <p class="label">QUANTITY</p>
+        <div class="qty">
+            <button id="qty-minus" type="button">−</button>
+            <span id="qty-value">1</span>
+            <button id="qty-plus" type="button">+</button>
+        </div>
        <div class="actions">
          <button class="add-btn" id="add">Add to cart</button>
         <button class="buy-btn" id="buy">Buy now </button>
