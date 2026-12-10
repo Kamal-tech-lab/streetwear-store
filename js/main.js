@@ -139,6 +139,7 @@ function openPanel(product) {
   selectedSize = null;
   renderSizes(product);
   resetAddBtn();
+  resetQty();
   nameEl.textContent = product.name;
   priceEl.textContent = `${formatPrice(product.price)}`;
   panel.classList.add("open");
